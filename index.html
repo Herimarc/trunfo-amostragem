@@ -15,12 +15,10 @@ body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0a0a2e,
 h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(90deg,#00d4ff,#7b2fef,#ff6bcb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;letter-spacing:1px}
 .sub{text-align:center;font-size:.8em;color:#a0a0d0;margin-bottom:20px}
 .screen{display:none}.screen.active{display:block}
-
 #overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,10,46,.95);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .ov-icon{font-size:48px;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-#overlay-msg{color:#a0a0d0;font-size:.9em}
-
+#overlay-msg{color:#a0a0d0;font-size:.9em;text-align:center;max-width:300px}
 .room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px;margin-top:18px}
 .room-card{background:rgba(255,255,255,.05);border:2px solid #3a3a7e;border-radius:11px;padding:11px 7px;text-align:center;cursor:pointer;transition:all .3s}
 .room-card:hover{border-color:#00d4ff;background:rgba(0,212,255,.1);transform:translateY(-3px)}
@@ -30,22 +28,19 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
 .input-wrap label{display:block;font-size:.75em;color:#aaa;margin-bottom:6px}
 .input-wrap input{width:100%;padding:11px;border:2px solid #3a3a7e;border-radius:10px;background:#0a0a2e;color:#fff;font-size:.95em;outline:none;text-align:center;font-family:inherit}
 .input-wrap input:focus{border-color:#00d4ff}
-
 .sb{display:flex;align-items:center;background:rgba(18,18,58,.9);border:2px solid #2a2a7e;border-radius:15px;padding:13px;margin-bottom:14px}
-.sbp{flex:1;text-align:center;transition:all .3s}
+.sbp{flex:1;text-align:center}
 .sbp.atk .sp-name{color:#ff6bcb;font-weight:900}
 .sbp.def .sp-name{color:#00d4ff}
 .sp-badge{font-size:.54em;height:15px;font-weight:700;margin-bottom:2px}
 .sp-name{font-size:.74em;font-weight:600}
 .sp-score{font-size:1.75em;font-weight:900}
-
 .cards-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}
 .card{background:linear-gradient(145deg,#1e1e5a,#2a1a6e);border:2px solid #3a3a7e;border-radius:9px;padding:9px 4px;text-align:center;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .2s}
 .card.pick{cursor:pointer}.card.pick:hover{border-color:#00d4ff;transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,212,255,.3)}
 .card.active{border-color:#ff6bcb!important;box-shadow:0 0 12px #ff6bcb}
 .card.used{opacity:.1;pointer-events:none;filter:grayscale(1)}
 .card span{font-size:.82em;font-weight:700}.card small{font-size:.47em;color:#aaa;margin-top:3px}
-
 .panel{background:#12123a;border:2px solid #3a3a7e;border-radius:15px;padding:17px;margin-bottom:14px}
 .q-cat{background:#7b2fef;display:inline-block;padding:2px 10px;border-radius:7px;font-size:.6em;color:#fff;font-weight:700;margin-bottom:8px}
 .q-text{font-size:.96em;line-height:1.5;color:#e0e0ff}
@@ -63,7 +58,6 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
 .fb-err{border:2px solid #ff4466;background:rgba(255,68,102,.1);color:#ff8899}
 .turn-bar{text-align:center;margin-bottom:11px;font-size:.86em;font-weight:700;padding:8px;border-radius:9px;background:rgba(255,255,255,.05)}
 .wait-tag{display:inline-block;background:rgba(123,47,239,.15);border:1px solid #7b2fef;border-radius:8px;padding:8px 15px;font-size:.77em;color:#c0a0ff}
-
 .dice-row{display:flex;justify-content:center;gap:30px;margin:22px 0}
 .dp{text-align:center}
 .dname{font-size:.77em;color:#aaa;margin-bottom:8px;font-weight:600}
@@ -76,19 +70,16 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
 </style>
 </head>
 <body>
-
 <div id="overlay">
   <div class="ov-icon">🧬</div>
-  <div style="font-size:1.1em;font-weight:700;color:#00d4ff">SUPER TRUNFO DA AMOSTRAGEM</div>
-  <div id="overlay-msg">A estabelecer ligação segura...</div>
+  <div style="font-size:1.1em;font-weight:700;color:#00d4ff">SUPER TRUNFO</div>
+  <div id="overlay-msg">A estabelecer ligação...</div>
 </div>
-
 <div class="stars" id="stars"></div>
 <div class="wrap">
   <h1>SUPER TRUNFO DA AMOSTRAGEM</h1>
   <p class="sub">Bases Científicas da Medicina · Dr. Heriton Marcelo</p>
 
-  <!-- LOBBY -->
   <div id="s-lobby" class="screen active">
     <div class="input-wrap">
       <label>O teu nome:</label>
@@ -99,7 +90,6 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
     <div id="lobby-status"></div>
   </div>
 
-  <!-- DADOS -->
   <div id="s-dice" class="screen">
     <h2 style="text-align:center;color:#00d4ff;margin-bottom:6px">🎲 Sorteio de Início</h2>
     <p style="text-align:center;font-size:.78em;color:#aaa">Cada jogador lança o seu dado — quem tirar mais começa!</p>
@@ -113,7 +103,6 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
     <div id="dice-msg" style="text-align:center;margin-top:13px;font-weight:700;color:#ff6bcb;min-height:22px"></div>
   </div>
 
-  <!-- JOGO -->
   <div id="s-game" class="screen">
     <div class="sb">
       <div class="sbp" id="sbp0"><div class="sp-badge" id="badge0"></div><div class="sp-name" id="sbn0">P1</div><div class="sp-score" id="sbs0">100</div></div>
@@ -130,7 +119,6 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
     </div>
   </div>
 
-  <!-- FIM -->
   <div id="s-end" class="screen">
     <div class="end-box">
       <div style="font-size:3em" id="end-ico">🏆</div>
@@ -142,52 +130,49 @@ h1{text-align:center;font-size:1.7em;font-weight:900;background:linear-gradient(
 </div>
 
 <script type="module">
-import { initializeApp }                          from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { initializeApp }                                from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getDatabase, ref, set, get, update, onValue }  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-// ── Firebase config ────────────────────────────────────────────────
 const firebaseConfig = {
-  apiKey: "AIzaSyClly1sQ3ajJkays_n802N3Tn1jrlJOJFw",
-  authDomain: "n8n-automacao-466404.firebaseapp.com",
-  projectId: "n8n-automacao-466404",
-  storageBucket: "n8n-automacao-466404.firebasestorage.app",
+  apiKey:            "AIzaSyClly1sQ3ajJkays_n802N3Tn1jrlJOJFw",
+  authDomain:        "n8n-automacao-466404.firebaseapp.com",
+  projectId:         "n8n-automacao-466404",
+  storageBucket:     "n8n-automacao-466404.firebasestorage.app",
   messagingSenderId: "508512541589",
-  appId: "1:508512541589:web:c04b68de7c98cf4854f49c"
+  appId:             "1:508512541589:web:c04b68de7c98cf4854f49c",
+  databaseURL:       "https://n8n-automacao-466404-default-rtdb.firebaseio.com"
 };
 
-const APP_ID = "trunfo-amostragem-v1";
-const app    = initializeApp(firebaseConfig);
-const auth   = getAuth(app);
-const db     = getFirestore(app);
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getDatabase(app);
 
-// ── Perguntas ──────────────────────────────────────────────────────
 const QS = [
   {id:1, cat:"Amostragem",    q:"O que é a População-Alvo?",                     a:"O grupo total sobre o qual se deseja generalizar os resultados.",           kw:["grupo total","generalizar","universo"]},
   {id:2, cat:"Amostragem",    q:"Defina Amostra.",                                a:"Subconjunto finito e representativo extraído da população-fonte.",          kw:["subconjunto","representativo","fonte"]},
-  {id:3, cat:"Qualidade",     q:"O que é Validade Interna?",                     a:"Precisão dos achados dentro do estudo, sem erros sistemáticos.",            kw:["precisão","erros sistemáticos"]},
-  {id:4, cat:"Erros",         q:"O que é Viés de Seleção?",                      a:"Diferença sistemática entre quem foi recrutado e a população-alvo.",        kw:["recrutamento","diferença","seleção"]},
-  {id:5, cat:"Probabilidade", q:"Defina Amostragem Aleatória Simples.",           a:"Cada elemento tem exatamente a mesma probabilidade de ser sorteado.",       kw:["mesma chance","sorteio","aleatória"]},
-  {id:6, cat:"Variáveis",     q:"Diferença entre Nominal e Ordinal?",             a:"Nominal não tem ordem; Ordinal possui categorias ordenadas.",               kw:["ordem","nominal","ordinal"]},
-  {id:7, cat:"Cálculo",       q:"Qual o valor de Z para 95% de confiança?",      a:"Z = 1,96.",                                                                kw:["1,96"]},
-  {id:8, cat:"Estatística",   q:"O que é a Mediana?",                             a:"O valor central que divide a amostra em duas partes iguais.",               kw:["central","metade","50%"]},
-  {id:9, cat:"Estatística",   q:"O que são Outliers?",                            a:"Valores extremos que fogem do padrão da maioria dos dados.",                kw:["extremos","fogem","padrão"]},
-  {id:10,cat:"Avançado",      q:"O que é Amostragem Bola de Neve?",              a:"Participantes indicam novos membros, ideal para populações ocultas.",       kw:["indicam","ocultas","neve"]},
-  {id:11,cat:"Medicina",      q:"O que é a Unidade Amostral?",                   a:"O elemento individual da recolha, por exemplo o paciente.",                 kw:["elemento","paciente","individual"]},
-  {id:12,cat:"Bioética",      q:"Qual a resolução de ética em pesquisa no Brasil?",a:"Resolução CNS 466/2012.",                                                kw:["466","2012","CNS"]},
-  {id:13,cat:"Erros",         q:"O que é Viés de Confusão?",                     a:"Distorção causada por uma terceira variável externa associada ao estudo.",  kw:["externa","distorção","confusão"]},
-  {id:14,cat:"Cálculo",       q:"Qual proporção usar sem estimativa prévia?",    a:"p = 0,50 para garantir máxima variabilidade.",                              kw:["0,50","máxima"]},
-  {id:15,cat:"Amostragem",    q:"O que é Amostragem Estratificada?",             a:"Sorteio aleatório dentro de estratos (subgrupos) homogéneos da população.",kw:["estratos","subgrupos","aleatório"]}
+  {id:3, cat:"Qualidade",     q:"O que é Validade Interna?",                      a:"Precisão dos achados dentro do estudo, sem erros sistemáticos.",            kw:["precisão","erros sistemáticos"]},
+  {id:4, cat:"Erros",         q:"O que é Viés de Seleção?",                       a:"Diferença sistemática entre quem foi recrutado e a população-alvo.",        kw:["recrutamento","diferença","seleção"]},
+  {id:5, cat:"Probabilidade", q:"Defina Amostragem Aleatória Simples.",            a:"Cada elemento tem exatamente a mesma probabilidade de ser sorteado.",       kw:["mesma chance","sorteio","aleatória"]},
+  {id:6, cat:"Variáveis",     q:"Diferença entre Nominal e Ordinal?",              a:"Nominal não tem ordem; Ordinal possui categorias ordenadas.",               kw:["ordem","nominal","ordinal"]},
+  {id:7, cat:"Cálculo",       q:"Qual o valor de Z para 95% de confiança?",       a:"Z = 1,96.",                                                                kw:["1,96"]},
+  {id:8, cat:"Estatística",   q:"O que é a Mediana?",                              a:"O valor central que divide a amostra em duas partes iguais.",               kw:["central","metade","50%"]},
+  {id:9, cat:"Estatística",   q:"O que são Outliers?",                             a:"Valores extremos que fogem do padrão da maioria dos dados.",                kw:["extremos","fogem","padrão"]},
+  {id:10,cat:"Avançado",      q:"O que é Amostragem Bola de Neve?",               a:"Participantes indicam novos membros, ideal para populações ocultas.",       kw:["indicam","ocultas","neve"]},
+  {id:11,cat:"Medicina",      q:"O que é a Unidade Amostral?",                    a:"O elemento individual da recolha, por exemplo o paciente.",                 kw:["elemento","paciente","individual"]},
+  {id:12,cat:"Bioética",      q:"Qual a resolução de ética em pesquisa no Brasil?",a:"Resolução CNS 466/2012.",                                                 kw:["466","2012","CNS"]},
+  {id:13,cat:"Erros",         q:"O que é Viés de Confusão?",                      a:"Distorção causada por uma terceira variável externa associada ao estudo.",  kw:["externa","distorção","confusão"]},
+  {id:14,cat:"Cálculo",       q:"Qual proporção usar sem estimativa prévia?",     a:"p = 0,50 para garantir máxima variabilidade.",                              kw:["0,50","máxima"]},
+  {id:15,cat:"Amostragem",    q:"O que é Amostragem Estratificada?",              a:"Sorteio aleatório dentro de estratos (subgrupos) homogéneos da população.",kw:["estratos","subgrupos","aleatório"]}
 ];
 
-// ── Estado ─────────────────────────────────────────────────────────
 let myUser  = null;
 let myIdx   = -1;
 let roomRef = null;
 let gs      = null;
 let unsub   = null;
 
-// ── Auth anónima ───────────────────────────────────────────────────
+// ── Auth ──────────────────────────────────────────────────────────
 onAuthStateChanged(auth, user => {
   if (user) {
     myUser = user;
@@ -195,11 +180,12 @@ onAuthStateChanged(auth, user => {
     buildRooms();
   }
 });
-signInAnonymously(auth).catch(() => {
-  el('overlay-msg').textContent = '❌ Falha na ligação. Recarrega a página.';
+
+signInAnonymously(auth).catch(e => {
+  el('overlay-msg').textContent = '❌ Erro: ' + e.message;
 });
 
-// ── Salas ──────────────────────────────────────────────────────────
+// ── Salas ─────────────────────────────────────────────────────────
 function buildRooms() {
   const g = el('roomGrid');
   g.innerHTML = '';
@@ -217,30 +203,29 @@ async function joinRoom(num) {
   const name = el('playerName').value.trim();
   if (!name) { alert('Escreve o teu nome primeiro!'); return; }
 
-  const roomId = `sala_${String(num).padStart(2,'0')}`;
-  roomRef = doc(db, 'artifacts', APP_ID, 'public', 'data', 'salas', roomId);
+  const roomPath = `trunfo/salas/sala_${String(num).padStart(2,'0')}`;
+  roomRef = ref(db, roomPath);
 
   try {
-    const snap = await getDoc(roomRef);
-    const data = snap.exists() ? snap.data() : null;
+    setStatus('🔄 A ligar...');
+    const snap = await get(roomRef);
+    const data = snap.val();
 
-    // Sala nova ou terminada → entra como P1
     if (!data || data.status === 'finished') {
       myIdx = 0;
-      await setDoc(roomRef, {
-        roomId,
-        players:   [{ uid: myUser.uid, name, score: 100 }],
+      await set(roomRef, {
+        players:   [{ uid: myUser.uid, name, score: 100 }, { uid:'', name:'...', score:100 }],
         status:    'waiting',
         phase:     'lobby',
         turn:      0,
         usedCards: [],
-        currentId: null,
+        currentId: -1,
         cardOrder: shuffle(QS.map(q => q.id)),
-        dice:      [null, null],
+        dice:      [-1, -1],
         lastOk:    false,
         lastFb:    ''
       });
-      setStatus(`✅ Sala ${num} criada! Aguarda que o teu oponente entre.`);
+      setStatus(`✅ Sala ${num} criada! Aguarda o teu oponente.`);
       startSync();
       return;
     }
@@ -250,10 +235,10 @@ async function joinRoom(num) {
     if (meIdx !== -1) { myIdx = meIdx; startSync(); return; }
 
     // Entrar como P2
-    if (data.status === 'waiting' && data.players.length < 2) {
+    if (data.status === 'waiting') {
       myIdx = 1;
-      await updateDoc(roomRef, {
-        players: [...data.players, { uid: myUser.uid, name, score: 100 }],
+      await update(roomRef, {
+        'players/1': { uid: myUser.uid, name, score: 100 },
         status: 'dice'
       });
       startSync();
@@ -263,63 +248,56 @@ async function joinRoom(num) {
     alert('Sala ocupada! Escolhe outra.');
   } catch(e) {
     console.error(e);
-    alert('Erro ao entrar. Tenta outra sala.');
+    setStatus('❌ Erro: ' + e.message);
+    alert('Erro: ' + e.message);
   }
 }
 
-// ── Sincronização ──────────────────────────────────────────────────
+// ── Sync via Realtime Database ────────────────────────────────────
 function startSync() {
   if (unsub) unsub();
-  unsub = onSnapshot(roomRef, snap => {
+  unsub = onValue(roomRef, snap => {
     if (!snap.exists()) return;
-    gs = snap.data();
+    gs = snap.val();
     renderUI();
   });
 }
 
-// ── Render principal ───────────────────────────────────────────────
+// ── Render ────────────────────────────────────────────────────────
 function renderUI() {
-  const { status, players, dice, phase, turn, currentId,
-          lastFb, lastOk, cardOrder, usedCards } = gs;
+  const { status, players, dice, phase, turn, currentId, lastFb, lastOk, cardOrder, usedCards } = gs;
 
   if (status === 'waiting') {
     showScreen('s-lobby');
-    setStatus(`✅ Sala criada! Partilha o link com o teu oponente e diz-lhe o número da sala.`);
+    setStatus('✅ Sala criada! Partilha o link com o oponente e diz-lhe o número da sala.');
     return;
   }
 
   if (status === 'dice') {
     showScreen('s-dice');
-    const p0 = players[0], p1 = players[1] || { name:'...' };
+    const p0 = players[0], p1 = players[1];
     el('dname1').textContent = p0.name;
     el('dname2').textContent = p1.name;
-    el('dbox1').textContent  = dice[0] ?? '?';
-    el('dbox2').textContent  = dice[1] ?? '?';
-    el('dbox1').className = 'dbox' + (dice[0] ? ' on' : '');
-    el('dbox2').className = 'dbox' + (dice[1] ? ' on' : '');
+    el('dbox1').textContent  = dice[0] > 0 ? dice[0] : '?';
+    el('dbox2').textContent  = dice[1] > 0 ? dice[1] : '?';
+    el('dbox1').className = 'dbox' + (dice[0] > 0 ? ' on' : '');
+    el('dbox2').className = 'dbox' + (dice[1] > 0 ? ' on' : '');
 
     const btn = el('btnRoll');
-    if (dice[myIdx] !== null) {
-      btn.disabled = true; btn.textContent = '✓ Lançado!';
-    } else {
-      btn.disabled = false; btn.textContent = '🎲 LANÇAR MEU DADO';
-    }
+    if (dice[myIdx] > 0) { btn.disabled = true; btn.textContent = '✓ Lançado!'; }
+    else                  { btn.disabled = false; btn.textContent = '🎲 LANÇAR MEU DADO'; }
 
-    if (dice[0] !== null && dice[1] !== null) {
+    if (dice[0] > 0 && dice[1] > 0) {
       if (dice[0] === dice[1]) {
         el('dice-msg').textContent = 'Empate! A relançar...';
-        if (myIdx === 0) setTimeout(() => updateDoc(roomRef, { dice:[null,null] }), 2000);
+        if (myIdx === 0) setTimeout(() => update(roomRef, { dice: [-1,-1] }), 2000);
       } else {
         const w = dice[0] > dice[1] ? 0 : 1;
         el('dice-msg').textContent = `🎉 ${players[w].name} começa!`;
-        if (myIdx === 0) setTimeout(() => updateDoc(roomRef, {
-          status:'playing', phase:'selecting', turn: w
-        }), 2500);
+        if (myIdx === 0) setTimeout(() => update(roomRef, { status:'playing', phase:'selecting', turn:w }), 2500);
       }
     } else {
-      el('dice-msg').textContent = dice[myIdx] !== null
-        ? '⏳ A aguardar o oponente...'
-        : 'Clica para lançar o teu dado!';
+      el('dice-msg').textContent = dice[myIdx] > 0 ? '⏳ A aguardar o oponente...' : 'Clica para lançar o teu dado!';
     }
     return;
   }
@@ -329,20 +307,17 @@ function renderUI() {
     const atk = turn, def = 1 - atk;
     const imAtk = myIdx === atk, imDef = myIdx === def;
 
-    // Scoreboard
     el('sbn0').textContent   = players[0].name;
     el('sbs0').textContent   = players[0].score;
-    el('sbn1').textContent   = players[1]?.name || '...';
-    el('sbs1').textContent   = players[1]?.score ?? 100;
+    el('sbn1').textContent   = players[1].name;
+    el('sbs1').textContent   = players[1].score;
     el('badge0').textContent = atk===0 ? '⚔️ ATACANTE' : '🛡 DEFENSOR';
     el('badge1').textContent = atk===1 ? '⚔️ ATACANTE' : '🛡 DEFENSOR';
     el('sbp0').className = 'sbp ' + (atk===0 ? 'atk' : 'def');
     el('sbp1').className = 'sbp ' + (atk===1 ? 'atk' : 'def');
 
     const tb = el('turn-bar');
-    tb.textContent = imAtk
-      ? '⚔️ É A TUA VEZ — escolhe uma carta!'
-      : `⏳ Vez de ${players[atk]?.name || '...'}`;
+    tb.textContent = imAtk ? '⚔️ É A TUA VEZ — escolhe uma carta!' : `⏳ Vez de ${players[atk].name}...`;
     tb.style.color = imAtk ? '#ff6bcb' : '#00d4ff';
 
     // Cartas
@@ -351,12 +326,12 @@ function renderUI() {
     const canPick = phase === 'selecting' && imAtk;
     cardOrder.forEach(id => {
       const q    = QS.find(x => x.id === id);
-      const used = usedCards.includes(id);
+      const used = usedCards && usedCards.includes(id);
       const isActive = currentId === id;
       const d = document.createElement('div');
       d.className = `card${used?' used':''}${isActive?' active':''}${canPick&&!used?' pick':''}`;
       d.innerHTML = `<span>#${q.id}</span><small>${q.cat}</small>`;
-      if (canPick && !used) d.onclick = () => updateDoc(roomRef, { currentId: id, phase:'viewing' });
+      if (canPick && !used) d.onclick = () => update(roomRef, { currentId: id, phase:'viewing' });
       grid.appendChild(d);
     });
 
@@ -365,10 +340,10 @@ function renderUI() {
     const q = QS.find(x => x.id === currentId);
     if (!q || phase === 'selecting') { panel.classList.add('hidden'); return; }
     panel.classList.remove('hidden');
-
     el('q-cat').textContent = q.cat;
-    const aw  = el('act-wrap');
-    const fb  = el('fb-box');
+
+    const aw = el('act-wrap');
+    const fb = el('fb-box');
     aw.innerHTML = '';
     fb.className = 'hidden';
 
@@ -415,9 +390,8 @@ function renderUI() {
       el('q-text').textContent = q.q;
       showFb(lastFb, lastOk);
       el('fb-box').innerHTML += `<div style="margin-top:8px;font-size:.79em;border-top:1px solid #2a2a7e;padding-top:8px"><b>Resposta correta:</b> ${q.a}</div>`;
-      if (imAtk) {
-        aw.innerHTML = `<button class="btn btn-p" onclick="doNext()">➡️ PRÓXIMA RODADA</button>`;
-      } else wait();
+      if (imAtk) aw.innerHTML = `<button class="btn btn-p" onclick="doNext()">➡️ PRÓXIMA RODADA</button>`;
+      else wait();
     }
     return;
   }
@@ -437,30 +411,29 @@ function renderUI() {
   }
 }
 
-// ── Ações ──────────────────────────────────────────────────────────
+// ── Ações ─────────────────────────────────────────────────────────
 window.rollDice = async () => {
-  if (!roomRef || !gs || gs.dice[myIdx] !== null) return;
+  if (!roomRef || !gs || gs.dice[myIdx] > 0) return;
   el('btnRoll').disabled = true;
-  const dice = [...gs.dice];
-  dice[myIdx] = Math.ceil(Math.random()*6);
-  await updateDoc(roomRef, { dice });
+  const val = Math.ceil(Math.random()*6);
+  await update(roomRef, { [`dice/${myIdx}`]: val });
 };
 
-window.doConfirm = () => updateDoc(roomRef, { phase:'answering' });
-window.doCancel  = () => updateDoc(roomRef, { currentId:null, phase:'selecting' });
+window.doConfirm = () => update(roomRef, { phase:'answering' });
+window.doCancel  = () => update(roomRef, { currentId:-1, phase:'selecting' });
 
 window.doAnswer = async () => {
   const v  = (el('ans')||{value:''}).value;
   const q  = QS.find(x=>x.id===gs.currentId);
   const ok = check(v, q.kw);
-  const ps = gs.players.map(p=>({...p}));
   const def = 1 - gs.turn;
+  const ps  = gs.players.map(p=>({...p}));
   if (ok) {
     ps[def].score += 10;
-    await updateDoc(roomRef, { players:ps, phase:'feedback', lastOk:true,  lastFb:`✅ ${ps[def].name} acertou! (+10 pts)` });
+    await update(roomRef, { players:ps, phase:'feedback', lastOk:true,  lastFb:`✅ ${ps[def].name} acertou! (+10 pts)` });
   } else {
     ps[def].score -= 10;
-    await updateDoc(roomRef, { players:ps, phase:'rebound',  lastOk:false, lastFb:`❌ ${ps[def].name} errou! (-10 pts)` });
+    await update(roomRef, { players:ps, phase:'rebound',  lastOk:false, lastFb:`❌ ${ps[def].name} errou! (-10 pts)` });
   }
 };
 
@@ -468,29 +441,29 @@ window.doRebound = async () => {
   const v   = (el('reb')||{value:''}).value;
   const q   = QS.find(x=>x.id===gs.currentId);
   const ok  = check(v, q.kw);
-  const ps  = gs.players.map(p=>({...p}));
   const atk = gs.turn;
+  const ps  = gs.players.map(p=>({...p}));
   if (ok) {
     ps[atk].score += 10;
-    await updateDoc(roomRef, { players:ps, phase:'feedback', lastOk:true,  lastFb:`🏀 Rebote certo! ${ps[atk].name} +10 pts` });
+    await update(roomRef, { players:ps, phase:'feedback', lastOk:true,  lastFb:`🏀 Rebote certo! ${ps[atk].name} +10 pts` });
   } else {
     ps[atk].score -= 10;
-    await updateDoc(roomRef, { players:ps, phase:'feedback', lastOk:false, lastFb:`🏀 Rebote errado! ${ps[atk].name} -10 pts` });
+    await update(roomRef, { players:ps, phase:'feedback', lastOk:false, lastFb:`🏀 Rebote errado! ${ps[atk].name} -10 pts` });
   }
 };
 
-window.doSkip = () => updateDoc(roomRef, { phase:'feedback', lastOk:false, lastFb:'⏭ Rebote não tentado.' });
+window.doSkip = () => update(roomRef, { phase:'feedback', lastOk:false, lastFb:'⏭ Rebote não tentado.' });
 
 window.doNext = async () => {
-  const used = [...gs.usedCards, gs.currentId];
+  const used = [...(gs.usedCards||[]), gs.currentId];
   if (used.length >= QS.length) {
-    await updateDoc(roomRef, { status:'finished' });
+    await update(roomRef, { status:'finished' });
   } else {
-    await updateDoc(roomRef, { phase:'selecting', turn:1-gs.turn, currentId:null, usedCards:used });
+    await update(roomRef, { phase:'selecting', turn:1-gs.turn, currentId:-1, usedCards:used });
   }
 };
 
-// ── Utils ──────────────────────────────────────────────────────────
+// ── Utils ─────────────────────────────────────────────────────────
 function showFb(msg, ok) {
   const fb = el('fb-box');
   fb.className = `fb ${ok?'fb-ok':'fb-err'}`;
@@ -513,12 +486,11 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   el(id).classList.add('active');
 }
+function el(id)     { return document.getElementById(id); }
+function setStatus(m){ el('lobby-status').textContent = m; }
 
-function el(id) { return document.getElementById(id); }
-function setStatus(m) { el('lobby-status').textContent = m; }
-
-// ── Estrelas ───────────────────────────────────────────────────────
-const st = document.getElementById('stars');
+// ── Estrelas ──────────────────────────────────────────────────────
+const st=document.getElementById('stars');
 for(let i=0;i<50;i++){
   const s=document.createElement('div'); s.className='star';
   const sz=Math.random()*2.5+.5;
